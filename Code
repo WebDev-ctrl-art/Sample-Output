@@ -1,0 +1,23 @@
+name = "FCFS Scheduling"
+results = [
+    {"pid": "P1", "at": 0, "bt": 5, "ct": 5, "tat": 5, "wt": 0, "rt": 0},
+    {"pid": "P2", "at": 1, "bt": 3, "ct": 8, "tat": 7, "wt": 4, "rt": 4},
+]
+gantt = [("P1", 0, 5), ("P2", 5, 8)]
+
+if results:
+    average_wt = sum(process["wt"] for process in results) / len(results)
+    average_tat = sum(process["tat"] for process in results) / len(results)
+    average_rt = sum(process["rt"] for process in results) / len(results)
+
+    print(f"\n{name}")
+    print("PID AT BT CT TAT WT RT")
+    for process in results:
+        print(
+            f"{process['pid']:>3} {process['at']:>2} {process['bt']:>2} "
+            f"{process['ct']:>2} {process['tat']:>3} {process['wt']:>2} {process['rt']:>2}"
+        )
+    print("Gantt:", " | ".join(f"{pid} [{start}-{end}]" for pid, start, end in gantt))
+    print(f"Average WT: {average_wt:.2f}")
+    print(f"Average TAT: {average_tat:.2f}")
+    print(f"Average RT: {average_rt:.2f}")
